@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KIPP NJ &amp; Miami Org Structure</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Calibri,'Segoe UI',sans-serif;background:#eef0f5;color:#2d2d2d;min-height:100vh}
+header{background:#001E62;color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hd-left{display:flex;align-items:center;gap:12px}
+.kipp-badge{background:#EE3C37;font-weight:800;font-size:12px;letter-spacing:1px;padding:4px 9px;border-radius:4px}
+.hd-left h1{font-size:17px;font-weight:700}
+.hd-left p{font-size:11px;opacity:.6;margin-top:1px}
+.suggest-btn{background:#EE3C37;color:#fff;font-family:Calibri,sans-serif;font-size:13px;font-weight:700;padding:8px 16px;border:none;border-radius:6px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s}
+.suggest-btn:hover{background:#c42e2a}
+.search-bar{background:#fff;border-bottom:1px solid #dce0ea;padding:10px 28px;position:sticky;top:57px;z-index:200;display:flex;align-items:center;gap:10px}
+.search-bar input{width:100%;max-width:440px;padding:8px 12px 8px 34px;border:2px solid #dce0ea;border-radius:7px;font-family:Calibri,sans-serif;font-size:14px;outline:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='%23999' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.415l-3.868-3.833zm-5.242 1.56a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z'/%3E%3C/svg%3E") no-repeat 9px center}
+.search-bar input:focus{border-color:#57C0E9}
+.clr-btn{background:none;border:none;color:#aaa;font-size:17px;cursor:pointer;padding:0 3px;line-height:1;display:none}
+.clr-btn.on{display:block}
+.srch-count{font-size:12px;color:#888;white-space:nowrap}
+#search-overlay{display:none;background:#eef0f5;padding:16px 28px 40px;min-height:200px}
+#search-overlay.on{display:block}
+.srch-hit{background:#fff;border-radius:8px;padding:11px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;border-left:5px solid #ccc;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.srch-hit-name{font-size:14px;font-weight:700;color:#1a1e36}
+.srch-hit-title{font-size:12.5px;color:#555;margin-top:2px}
+.srch-hit-dept{font-size:11px;font-weight:700;color:#fff;background:#001E62;padding:2px 8px;border-radius:20px;margin-top:5px;display:inline-block}
+.no-results{text-align:center;color:#aaa;padding:50px;font-size:14px}
+mark{background:#fff3a0;border-radius:2px;padding:0 1px}
+#main{padding:0}
+.section-heading{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#888;padding:20px 28px 10px}
+.org-wrap{position:relative;overflow-x:auto;padding:20px 28px 32px;background:#eef0f5}
+.org-root{display:inline-flex;flex-direction:column;align-items:center;min-width:100%}
+.org-svg{position:absolute;top:0;left:0;pointer-events:none;overflow:visible}
+.family{display:inline-flex;flex-direction:column;align-items:center}
+.children-row{display:flex;flex-direction:row;align-items:flex-start;margin-top:110px;gap:0;padding:0 8px}
+.children-row.hidden{display:none}
+#dept-wrap .children-row{column-gap:40px}
+#leadership-wrap .children-row{column-gap:24px}
+.node-card.dotted-link{border-left-style:dashed;opacity:.85}
+.node-card{position:relative;background:#fff;border-radius:8px;border-left:5px solid #001E62;padding:10px 30px 10px 12px;width:186px;box-shadow:0 2px 6px rgba(0,0,0,.09);cursor:default;transition:box-shadow .15s;flex-shrink:0}
+.node-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.node-name{font-size:13px;font-weight:700;color:#1a1e36;line-height:1.3}
+.node-title{font-size:11.5px;color:#666;margin-top:3px;line-height:1.35}
+.node-card.vacant{opacity:.72}
+.node-card.vacant .node-name{color:#999;font-style:italic}
+.dotted-badge{display:inline-block;font-size:9px;color:#999;border:1px dashed #bbb;border-radius:3px;padding:1px 4px;margin-top:4px;letter-spacing:.2px}
+.d-academics{border-left-color:#57C0E9}.d-equity{border-left-color:#C3D52E}
+.d-cog{border-left-color:#EE3C37}.d-dev{border-left-color:#57C0E9}
+.d-ops{border-left-color:#F9A21A}.d-talent{border-left-color:#EE3C37}
+.d-finance{border-left-color:#C3D52E}.d-kipfwd{border-left-color:#F9A21A}
+.d-tech{border-left-color:#001E62}.d-innovation{border-left-color:#57C0E9}
+.d-leadership{border-left-color:#001E62}
+.r-newark  {border-left-color:#57C0E9!important}
+.r-camden  {border-left-color:#C3D52E!important}
+.r-paterson{border-left-color:#EE3C37!important}
+.r-miami   {border-left-color:#F9A21A!important}
+.r-ktaf    {border-left-color:#001E62!important}
+.expand-btn{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:#f0f2f8;border:1px solid #d0d5e8;font-size:13px;font-weight:700;color:#6677aa;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:1;user-select:none}
+.expand-btn:hover{background:#e0e4f0;color:#001E62}
+#team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:12px 28px 40px}
+.team-card{background:#fff;border:1.5px solid #dce0ea;border-radius:10px;padding:14px 16px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;text-align:left;font-family:Calibri,sans-serif;transition:box-shadow .15s,border-color .15s}
+.team-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.1);border-color:#57C0E9}
+.team-card-body{flex:1;min-width:0}
+.team-card-name{font-size:14px;font-weight:700;color:#1a1e36}
+.team-card-arrow{font-size:18px;color:#ccc}
+#dept-view{display:none}
+.dept-header{background:#fff;border-bottom:1px solid #dce0ea;padding:18px 28px 14px;display:flex;align-items:center;gap:16px}
+.back-btn{background:#f0f2f8;border:none;border-radius:6px;padding:7px 14px;font-family:Calibri,sans-serif;font-size:13px;font-weight:700;color:#6677aa;cursor:pointer}
+.back-btn:hover{background:#e0e4f0;color:#001E62}
+.dept-title h2{font-size:18px;font-weight:800;color:#001E62;margin:0}
+.dept-title p{font-size:13px;color:#888;margin:2px 0 0}
+.dept-caveat{background:#fff8e1;border-left:4px solid #F9A21A;padding:10px 16px;margin:0 28px;border-radius:0 6px 6px 0;font-size:12.5px;color:#7a6020;display:none}
+.legend-row{display:flex;align-items:center;gap:16px;padding:8px 28px;font-size:11.5px;color:#666;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px}
+.legend-swatch{width:13px;height:13px;border-radius:3px}
+.footer{padding:16px 28px;font-size:11.5px;color:#aaa;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-left">
+    <img src="data:image/png;base64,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" alt="KIPP NJ &amp; Miami" style="height:38px;display:block">
+    <div style="margin-left:12px"><p style="font-size:11px;opacity:.6;margin:0">Org Structure · Internal use only</p></div>
+  </div>
+  <a class="suggest-btn" href="https://forms.gle/X6pD47JouhVqqp6p9" target="_blank" rel="noopener">Submit a Change</a>
+</header>
+<div class="search-bar">
+  <input id="searchInput" type="text" placeholder="Search by name or role…" oninput="doSearch()" onkeydown="if(event.key==='Escape')clearSearch()"/>
+  <button class="clr-btn" id="clrBtn" onclick="clearSearch()" title="Clear">✕</button>
+  <span class="srch-count" id="srchCount"></span>
+</div>
+<div id="search-overlay"></div>
+<div id="main">
+  <div id="landing-view">
+    <div class="section-heading">TEAM Council</div>
+    <div class="org-wrap" id="leadership-wrap" style="padding-bottom:40px">
+      <svg class="org-svg" id="leadership-svg"></svg>
+      <div class="org-root" id="leadership-root"></div>
+    </div>
+    <div class="section-heading">Browse by Team</div>
+    <div id="team-grid"></div>
+  </div>
+  <div id="dept-view">
+    <div class="dept-header">
+      <button class="back-btn" onclick="showLanding()">← Back</button>
+      <div class="dept-title">
+        <h2 id="dept-title-name"></h2>
+        <p id="dept-title-sub"></p>
+      </div>
+    </div>
+    <div class="dept-caveat" id="dept-caveat">This view shows reporting lines within this team. Some roles may have dotted-line relationships to central office functions.</div>
+    <div id="dept-legend" class="legend-row" style="display:none">
+      <span style="font-weight:700;color:#555;margin-right:4px">Region:</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#57C0E9"></span>Newark</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#C3D52E"></span>Camden</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#EE3C37"></span>Paterson</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#F9A21A"></span>Miami</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#001E62"></span>KTAF</span>
+      <span class="legend-item" style="margin-left:8px">
+        <svg width="28" height="10"><line x1="0" y1="5" x2="28" y2="5" stroke="#aaa" stroke-width="2" stroke-dasharray="5,3"/></svg>
+        Dotted-line relationship
+      </span>
+    </div>
+    <div class="org-wrap" id="dept-wrap" style="padding-top:28px">
+      <svg class="org-svg" id="dept-svg"></svg>
+      <div class="org-root" id="dept-root"></div>
+    </div>
+    <div class="footer">Use <strong>Suggest a Change</strong> in the header to flag corrections.</div>
+  </div>
+</div>
+<script>
+const TREE = {
+  name:'Ryan Hill', title:'CEO', d:'leadership',
+  children:[
+    {name:'Marian Myers-Rembert', title:'Executive Assistant to CEO', d:'leadership'},
+
+    // ACADEMICS
+    {name:'Sarba Aguda', title:'Chief Academic Officer', d:'academics', children:[
+      {name:'Margaret Marrer', title:'Deputy CAO', d:'academics', children:[
+        {name:'Marya Shukla', title:'MD of Assessments and Data', d:'academics', children:[
+          {name:'Jazmin Gooding', title:'Director of Academic Ops', d:'academics'},
+        ]},
+        {name:'Ashley Leonardi', title:'Director', d:'academics'},
+        {name:'Ashley Haughton', title:'Director of Network Events & Operations', d:'academics', children:[
+          {name:'Jessica Reid',        title:'Events & Administrative Coordinator', d:'academics'},
+          {name:'Castalia Majumbdar',  title:'Office Manager', d:'academics'},
+        ]},
+      ]},
+      {name:'Kara Brockett', title:'MD of Special Education', d:'academics', children:[
+        {name:'Diana Williams', title:'Director of SpEd, Newark ES', d:'academics'},
+        {name:'Jill Cruoglio',  title:'Director of SpEd, Newark MS', d:'academics'},
+        {name:'Dennis Knight',  title:'Director of SpEd, HS', d:'academics', region:'newark'},
+        {name:'Juanita Dozier', title:'Director of SpEd, K-8 Camden', d:'academics', region:'camden', dottedLine:true, solidManager:'Anne Kadowaki'},
+        {name:'Jaclyn Valdes',  title:'Director of ESE, Miami',       d:'academics', region:'miami',  dottedLine:true, solidManager:'Kayla Johnson'},
+      ]},
+      {name:'Vacant', title:'MD of High Schools', d:'academics', region:'newark', children:[
+        {name:'Sharmaine Lewis',    title:'School Leader, Newark Collegiate Academy', d:'academics'},
+        {name:'Danielle Burroughs', title:'School Leader, Newark Lab High School', d:'academics'},
+      ]},
+      {name:'Anne Kadowaki', title:'MD of Schools, Camden', d:'academics', children:[
+        {name:'Brittany Middleton', title:'MDTL, Camden', d:'academics', children:[
+          {name:'Alisha Fairfax',   title:'3-8 ELA Achievement Director',  d:'academics', region:'camden'},
+          {name:'Brittany Greco',   title:'3-8 Math Achievement Director',  d:'academics', region:'camden'},
+          {name:'Leigh-Anne Dwyer', title:'HS Humanities Achievement Director', d:'academics', region:'camden'},
+          {name:'Bryan Wood',       title:'HS STEM Achievement Director',   d:'academics', region:'camden'},
+        ]},
+        {name:'Travis Dempsey', title:'Head of School, Camden K-8', d:'academics', children:[
+          {name:'Meredith Schoyer',    title:'School Leader, Lanning Square Primary', d:'academics'},
+          {name:'Ken Calemmo',         title:'School Leader, Sumner Elementary', d:'academics'},
+          {name:'Bridgit Cusato-Rosa', title:'School Leader, Lanning Square Middle', d:'academics'},
+          {name:'Danyel Williams',     title:'School Leader, Hatch Middle', d:'academics'},
+        ]},
+        {name:'Taylor Taylor',  title:'School Leader, Cooper Norcross High', d:'academics'},
+        {name:'Juanita Dozier', title:'Director of SpEd, K-8 Camden', d:'academics', dotted:'Kara Brockett'},
+      ]},
+      {name:'Sean Healy', title:'Head of School, Paterson', d:'academics', children:[
+        {name:'Adrianna Tran',   title:'School Leader, Paterson Prep Elementary', d:'academics'},
+        {name:'Quincey Schenck', title:'School Leader, Paterson Prep Middle', d:'academics'},
+      ]},
+      {name:'Kayla Johnson', title:'MD of Schools, Miami', d:'academics', children:[
+        {name:'Courtney Bethel', title:'MDTL, Miami', d:'academics', children:[
+          {name:'Rafael Acosta',    title:'Secondary Humanities Achievement Director', d:'academics', region:'miami'},
+          {name:'Janel Lebron',     title:'Secondary STEM Achievement Director',       d:'academics', region:'miami'},
+          {name:'Keyna McClinek',   title:'Elementary Achievement Director',            d:'academics', region:'miami'},
+        ]},
+        {name:'Wallace Mealing',    title:'School Leader, Royalty Academy', d:'academics'},
+        {name:'Stacie Alvarez',     title:'School Leader, Legacy Elementary', d:'academics'},
+        {name:'Judith Alegre',      title:'School Leader, Courage Academy', d:'academics'},
+        {name:'Steven Monson',      title:'School Leader, Legacy Middle', d:'academics'},
+        {name:'Kinyette Henderson', title:'School Leader, Miami Technical High', d:'academics'},
+        {name:'Jaclyn Valdes',      title:'Director of ESE, Miami', d:'academics', dotted:'Kara Brockett'},
+      ]},
+      {name:'Vacant', title:'MD of Schools, Newark K-8', d:'academics', children:[
+        {name:'Jenna Marcus', title:'Head of School, Newark ES', d:'academics', children:[
+          {name:'Tamika Killins', title:'School Leader, SPARK Academy', d:'academics'},
+          {name:'Morgan Thomas',  title:'School Leader, Life Academy', d:'academics'},
+          {name:'Ashley Salter',  title:'School Leader, THRIVE Academy', d:'academics'},
+          {name:'Alexis Conde',   title:'School Leader, Seek Academy', d:'academics', children:[
+            {name:'Krystal Conwell', title:'School Leader, KIPP Upper Roseville Academy', d:'academics'},
+          ]},
+        ]},
+        {name:'Lisa Bonnifield', title:'Head of School, Newark MS', d:'academics', children:[
+          {name:'Samira Morton',     title:'School Leader, Purpose Academy', d:'academics'},
+          {name:'Nikeya Stuart',     title:'School Leader, TEAM Academy', d:'academics'},
+          {name:'Tiandra Kimbrough', title:'School Leader, Justice Academy', d:'academics'},
+          {name:'Kyle Newsome',      title:'School Leader, Rise Academy', d:'academics'},
+          {name:'Lauren Whidbee',    title:'School Leader, BOLD Academy', d:'academics'},
+        ]},
+        {name:'Sabine Vilsaint', title:'MDTL, Newark', d:'academics', region:'newark', children:[
+          {name:'Joanne Lee', title:'3-5 Math Achievement Director', d:'academics', region:'newark', children:[
+            {name:'Alayna Miller',          title:'K-2 Math Achievement Director', d:'academics', region:'newark'},
+            {name:'Meghan St. Cyr-Bradley', title:'6-8 Math Achievement Director', d:'academics', region:'newark'},
+            {name:'Richard Chou',           title:'HS Math Achievement Director', d:'academics', region:'newark'},
+          ]},
+          {name:'Rebecca Israel', title:'5-8 Literacy Achievement Director', d:'academics', region:'newark', children:[
+            {name:'Vacant',         title:'K-2 Literacy Achievement Director', d:'academics', region:'newark'},
+            {name:'Chankyna Evuen', title:'3-4 Literacy Achievement Director', d:'academics', region:'newark'},
+            {name:'Ashley Blount',  title:'HS History Achievement Director', d:'academics', region:'newark', children:[
+              {name:'Beverly Santos', title:'KIPP Forward Achievement Director', d:'kipfwd', dottedLine:true, solidManager:'Diane Adams-White'},
+            ]},
+          ]},
+          {name:'Sharae Lewis-Griffith', title:'HS English Achievement Director', d:'academics', region:'newark'},
+          {name:'Regina Ray', title:'K-8 Science Achievement Director', d:'academics', region:'newark', children:[
+            {name:'Dana Dixon', title:'HS Science Achievement Director', d:'academics', region:'newark'},
+          ]},
+        ]},
+      ]},
+    ]},
+
+    // EQUITY
+    {name:'Shawadeim Reagans', title:'Chief Equity Strategist', d:'equity', children:[
+      {name:'Kevin Brown',   title:'MD of Student Experience and Pathways', d:'equity'},
+      {name:'Marc Tan',      title:'Director of Student Experience, Camden', d:'equity'},
+      {name:'Zanifa Franck', title:'Director of Student Experience, Newark K-8', d:'equity'},
+      {name:'Duke Jumah',    title:'Director of Student Experience, Newark HS', d:'equity'},
+    ]},
+
+    // GABRIELLA
+    {name:'Gabriella DiFilippo', title:'Co-President', d:'cog', children:[
+      {name:'Charlie Schmidt', title:'Executive Director, Miami', d:'cog'},
+      {name:'Maria-Cristina Ventresca', title:'MD of Marketing, Communications & Enrollment', d:'cog', children:[
+        {name:'Corinne Adams',   title:'Director of Strategic Communications', d:'cog'},
+        {name:'Reginald Thomas', title:'Creative Services Director', d:'cog'},
+        {name:'Whitney Wilcher', title:'Director of Recruitment, Newark', d:'cog', children:[
+          {name:'Ihsaan Brown',       title:'Associate', d:'cog'},
+          {name:'Genesis Altamirano', title:'Coordinator', d:'cog'},
+          {name:'Lucy Monterrosa',    title:'Manager', d:'cog', region:'newark'},
+        ]},
+        {name:'Rameerah Anderson', title:'Director of Recruitment, Camden', d:'cog', children:[
+          {name:'Alisha Mays', title:'Associate', d:'cog', region:'camden'},
+        ]},
+        {name:'Argeny Jimenez', title:'Director of Recruitment, Paterson', d:'cog'},
+        {name:'Tshaka Ishmael', title:'Director of Enrollment, Miami', d:'cog', children:[
+          {name:'Miguel Pena', title:'Manager', d:'cog', region:'miami'},
+        ]},
+        {name:'Nate Rossi', title:'Associate Director', d:'cog', children:[
+          {name:'Julia Felix', title:'Coordinator, MarComm', d:'cog'},
+        ]},
+        {name:'Kristina Clayton', title:'Systems Analyst', d:'cog'},
+      ]},
+      {name:'Doug Chu', title:'MD of Real Estate & Facilities', d:'cog', children:[
+        {name:'Kelsey Waite',   title:'Manager, Real Estate', d:'cog'},
+        {name:'Carlos Edmundo', title:'Director of Facilities', d:'cog', children:[
+          {name:'Michael DiCiano', title:'Regional Facilities Manager, Camden', d:'cog'},
+          {name:'John Robertson',  title:'Regional Facilities Manager, Newark', d:'cog'},
+          {name:'Charles Wells',   title:'Regional Facilities Manager, Newark', d:'cog'},
+        ]},
+      ]},
+      {name:'Kyle Rosenkrans', title:'Chief Advancement & Growth Officer', d:'dev', children:[
+        {name:'Veronica Avery', title:'MD of Development & Advocacy, NJ', d:'dev', children:[
+          {name:'Kelita Espinal', title:'Development Manager', d:'dev'},
+        ]},
+        {name:'Vacant',     title:'MD of Development, Miami', d:'dev', region:'ktaf'},
+        {name:'Aden Avery', title:'Director of Growth', d:'dev'},
+        {name:'Anne Tatreau', title:'Deputy Chief', d:'dev', children:[
+          {name:'Jeff Fleming', title:'Director of Foundation & Corporate Giving', d:'dev'},
+          {name:'Vacant',       title:'Manager of Development Operations', d:'dev'},
+        ]},
+      ]},
+      {name:'Melissa Cassells', title:'COO', d:'ops', children:[
+        {name:'Amanda Poole', title:'Deputy', d:'ops'},
+        {name:'Nick Finc', title:'MD of Compliance & Legal', d:'ops', children:[
+          {name:'Stephanie Acosta Castro', title:'Associate Director of Information Services & State Reporting', d:'ops'},
+          {name:'Caroline Alley',          title:'Manager, Compliance', d:'ops'},
+          {name:'Kelly Thompson',          title:'Manager, Compliance', d:'ops'},
+        ]},
+        {name:'Yeppii Esteban', title:'MD of Operations, Newark', d:'ops', children:[
+          {name:'Amanda Gewirtz', title:'Director of Enrollment', d:'ops', region:'newark'},
+          {name:'Lizzie Amato',   title:'Director of Regional Ops Newark', d:'ops'},
+          {name:'Rebecca Fletcher', title:'MDSO, Newark ES', d:'ops', children:[
+            {name:'Steven Jackson',  title:'DSO, SPARK',  d:'ops'},
+            {name:'Nick West',       title:'DSO, THRIVE', d:'ops'},
+            {name:'Talia Closs',     title:'DSO, Seek',   d:'ops'},
+            {name:'Kheri Freeman',   title:'DSO, KURA',   d:'ops'},
+            {name:'Dyeemah Burwell', title:'DSO, Life',   d:'ops'},
+          ]},
+          {name:'Lacey Reynolds', title:'MDSO, Newark MS', d:'ops', children:[
+            {name:'Brittany Dixon',     title:'DSO, TEAM',    d:'ops', region:'newark'},
+            {name:"Lauren D'Angelo",    title:'DSO, Purpose', d:'ops'},
+            {name:'Patrick Rattoballi', title:'DSO, Justice', d:'ops'},
+            {name:'Laura Joseph',       title:'DSO, Rise',    d:'ops'},
+            {name:'Justin Martinez',    title:'DSO, BOLD',    d:'ops'},
+          ]},
+          {name:'Vacant', title:'MDSO, Newark HS', d:'ops', children:[
+            {name:'Tamar Reyes-Fernandez', title:'DCO, NCA', d:'ops', region:'newark'},
+            {name:'Jevonne Nichols',       title:'DCO, Lab', d:'ops', region:'newark'},
+          ]},
+        ]},
+        {name:'Mitch Cooper', title:'MD of Operations, Camden', d:'ops', children:[
+          {name:'Vacant',              title:'Director of Regional Ops Camden', d:'ops'},
+          {name:'Ashley Jackson', title:'MDSO, Camden', d:'ops', children:[
+            {name:'Tasha Terry',   title:'DSO, LSP',   d:'ops', region:'camden'},
+            {name:'Rahim Shiver',  title:'DSO, LSM',   d:'ops', region:'camden'},
+            {name:'Lavarr Zuber',  title:'DSO, Hatch', d:'ops', region:'camden'},
+          ]},
+          {name:'Sandra Juarez-Leyva', title:'DCO, KHS',    d:'ops'},
+          {name:'Sharae McGill',       title:'DSO, Sumner', d:'ops'},
+        ]},
+        {name:'Monica Kress', title:'MD of Operations, Miami', d:'ops', children:[
+          {name:'Raul Moreno', title:'MDSO, Miami', d:'ops', children:[
+            {name:'Jocelyn Rodriguez', title:'DSO, Royalty',           d:'ops', region:'miami'},
+            {name:'Kenny Garrett',     title:'DSO, Courage',           d:'ops', region:'miami'},
+            {name:'Anella Anderson',   title:'DSO, Legacy ES and MS',  d:'ops', region:'miami'},
+            {name:'Chantae Jackson',   title:'DAO, Miami Tech',         d:'ops', region:'miami'},
+          ]},
+          {name:'Julio Giron',   title:'Director of Regional Ops Miami', d:'ops'},
+          {name:'Betty Padilla', title:'Manager of Regional Operations', d:'ops', region:'miami'},
+        ]},
+        {name:'Katie Ibeh', title:'MD of Operations, Paterson', d:'ops', children:[
+          {name:'Joshua Solomon',  title:'DSO, Paterson Prep ES',      d:'ops'},
+          {name:'Jazlyn Ballard',  title:'DSO, Paterson Prep MS',      d:'ops'},
+          {name:'Dessiree Perez',  title:'DSO Resident, Paterson Prep', d:'ops', region:'paterson'},
+        ]},
+      ]},
+    ]},
+
+    // STEVE SMALL
+    {name:'Steve Small', title:'Co-President', d:'tech', children:[
+      {name:'Danielle Torok', title:'Chief Talent Officer', d:'talent', children:[
+        {name:'Laura Mendelsohn', title:'Deputy, Talent', d:'talent'},
+        {name:'Dana Kerrihard',   title:'Manager of Compensation & Performance Management', d:'talent'},
+        {name:'Terry Brown', title:'MD of HR', d:'talent', children:[
+          {name:'Elaine Espinales', title:'Director of Payroll', d:'talent', children:[
+            {name:'Edysa Frias', title:'Specialist, Payroll', d:'talent'},
+          ]},
+          {name:'Waleeyah Farrell', title:'Manager, Benefits', d:'talent', children:[
+            {name:'Shan Williams', title:'Benefits Specialist', d:'talent'},
+          ]},
+          {name:'Briggmary Alvarez', title:'Specialist, HR', d:'talent'},
+          {name:'Eletah Tuah',       title:'Specialist, HR', d:'talent'},
+          {name:'Kathryn Pantelup',  title:'Specialist, HR & Payroll', d:'talent'},
+        ]},
+        {name:'Jasmin Ampaw', title:'MD of Employee Relations', d:'talent', children:[
+          {name:'Sean Roberts',  title:'Manager', d:'talent'},
+          {name:'Katie Addas',   title:'Manager', d:'talent'},
+          {name:'Annette Smith', title:'Manager', d:'talent'},
+        ]},
+        {name:'Ken Kern', title:'MD of Teacher Development', d:'talent', children:[
+          {name:'Sharon Suk',               title:'Director', d:'talent'},
+          {name:'Saraya Burks',             title:'Director', d:'talent'},
+          {name:'Jennifer De La Torriente', title:'Director', d:'talent'},
+        ]},
+        {name:'Jess King', title:'MD of Leadership Development', d:'talent', children:[
+          {name:'Princess Fils-Aime', title:'Director', d:'talent'},
+        ]},
+        {name:'David Branson', title:'MD of Talent Acquisition', d:'talent', children:[
+          {name:'Luis Nobriga', title:'Director', d:'talent'},
+          {name:'Amanda Holder', title:'Director', d:'talent', children:[
+            {name:'Ayanna Wheeler',       title:'Certification Manager', d:'talent'},
+            {name:'Juliana Capaldi',      title:'Certification Manager', d:'talent'},
+            {name:'Alexis Adams-Downing', title:'Recruiter', d:'talent'},
+            {name:'Angela Rodriguez',     title:'Recruiter', d:'talent'},
+            {name:'Jeunet Fidelino',      title:'Recruiter', d:'talent'},
+          ]},
+          {name:'Tiffany Brutus', title:'Director', d:'talent', children:[
+            {name:'Alicia Quillen', title:'Recruiter', d:'talent'},
+            {name:'Adele Brady',    title:'Recruiter', d:'talent'},
+            {name:'Lauren Isler',   title:'Recruiter', d:'talent'},
+          ]},
+          {name:'Melissa Doebar', title:'Manager', d:'talent'},
+          {name:'Shelby Vogl',    title:'Talent Sourcing & Strategy Manager', d:'talent'},
+        ]},
+      ]},
+      {name:'Erica Grohman', title:'Chief Financial Officer', d:'finance', children:[
+        {name:'Nadja Salem', title:'Controller', d:'finance', children:[
+          {name:'Snader Navarin', title:'Director of Accounting', d:'finance'},
+          {name:'Nadine Dubois',  title:'Director of Accounting', d:'finance', children:[
+            {name:'Mec St Germain', title:'Accounting Associate', d:'finance'},
+            {name:'Tameeah Harris', title:'Accounting Associate', d:'finance'},
+          ]},
+          {name:'Richard Kim', title:'Director of Accounting', d:'finance', children:[
+            {name:'Kingty St. Germain', title:'Accountant', d:'finance'},
+          ]},
+          {name:'Erica Langer', title:'Director of Accounting', d:'finance', children:[
+            {name:'Gabriela Calvin', title:'Accounting Associate', d:'finance'},
+            {name:'Kendra Walker',   title:'Accounting Associate', d:'finance'},
+          ]},
+          {name:'Nii-Adotey Acquaye-Baddoo', title:'Accounts Payable Manager', d:'finance', children:[
+            {name:'Kwame Acheampong', title:'Accounts Payable Associate', d:'finance'},
+          ]},
+        ]},
+        {name:'Mandisa Barnes', title:'Director of Purchasing', d:'finance', children:[
+          {name:'Anna Asante',      title:'Purchasing Manager', d:'finance'},
+          {name:'Vacant',           title:'Senior Purchasing Coordinator', d:'finance'},
+          {name:'Jennifer Sanchez', title:'Purchasing Coordinator', d:'finance'},
+          {name:'Christina Day',    title:'Purchasing Coordinator', d:'finance'},
+        ]},
+        {name:'Susie Chu', title:'Managing Director of Finance', d:'finance', children:[
+          {name:'Edwin Choi',           title:'Financial Planning & Analysis Manager', d:'finance'},
+          {name:'Jorge Osorio',         title:'Financial Planning & Analysis Manager', d:'finance'},
+          {name:'Emmanuel Manon',       title:'Financial Planning & Analysis Manager', d:'finance'},
+          {name:"D'Juana Miller-Brown", title:'Director of Grants Management & Compliance', d:'finance'},
+        ]},
+        {name:'Zakia Benyard',  title:'Financial Systems Manager', d:'finance'},
+        {name:'Tyler Middleton', title:'Deputy CFO', d:'finance'},
+      ]},
+      {name:'Diane Adams-White', title:'Chief College & Career Officer', d:'kipfwd', children:[
+        {name:'Kyla Kenny', title:'Senior Director of Career & College Prep', d:'kipfwd', children:[
+          {name:'April-Michelle Valmont', title:'NCA Director of KIPP Forward', d:'kipfwd'},
+          {name:'Aixa Carmona',           title:'Lab Director of KIPP Forward', d:'kipfwd', region:'newark'},
+          {name:'Destiny Bingham',        title:'KHS Director of KIPP Forward', d:'kipfwd', region:'camden'},
+          {name:'Ashley Toussaint',       title:'Miami TAF Match Counselor', d:'kipfwd', region:'miami'},
+        ]},
+        {name:'Beverly Santos', title:'KIPP Forward Achievement Director', d:'kipfwd', dotted:'Ashley Blount'},
+        {name:'Becky Scudieri', title:'Senior Director of Alumni Services', d:'kipfwd', children:[
+          {name:'Kayla Vickers',   title:'Re-enrollment Counselor', d:'kipfwd'},
+          {name:'Freddie Santana', title:'Career Manager', d:'kipfwd'},
+          {name:'Jared Gourrier',  title:'College Success Counselor', d:'kipfwd'},
+          {name:'Barbara Pierre',  title:'Alumni Career Placement Counselor', d:'kipfwd'},
+        ]},
+      ]},
+      {name:'Laszlo de Simon', title:'MD of Data', d:'tech', children:[
+        {name:'Kevin Shaw',      title:'Director of AI Innovation & Strategy', d:'tech'},
+        {name:'Anthony Walters', title:'Director, Data', d:'tech', children:[
+          {name:'Gaby Rangel',  title:'Senior Analyst', d:'tech'},
+          {name:'Casey Gibson', title:'Systems Analyst', d:'tech'},
+        ]},
+        {name:'Kevin Verhoff',   title:'Senior Analyst', d:'tech'},
+        {name:'Jabari Bradley',  title:'Systems Analyst', d:'tech'},
+        {name:'Cristina Baldor', title:'Senior Analyst', d:'tech'},
+        {name:'Gisele Bartley',  title:'Systems Analyst', d:'tech'},
+        {name:'Charlie Bini',    title:'Engineer', d:'tech'},
+      ]},
+      {name:'Ashley Milun', title:'MD of Technology', d:'tech', children:[
+        {name:'Andy Park', title:'Director, Technology', d:'tech', children:[
+          {name:'Anthony Enriquez', title:'Systems Engineer', d:'tech'},
+          {name:'Nigera Walters',   title:'Systems Engineer', d:'tech'},
+          {name:'Nydira Williams',  title:'Systems Analyst', d:'tech'},
+          {name:'Greg Giles',       title:'Systems Analyst', d:'tech'},
+          {name:'Aaron Chen',       title:'Systems Administrator', d:'tech'},
+        ]},
+        {name:'Cody Tanner', title:'Director, Technology', d:'tech', children:[
+          {name:'Ron Wenceslao', title:'Manager', d:'tech', children:[
+            {name:'Gaetano Guarino', title:'Senior Specialist', d:'tech', region:'newark'},
+            {name:'Anise Ward',      title:'Specialist', d:'tech', region:'newark'},
+            {name:'Gery Evans',      title:'Specialist', d:'tech', region:'newark'},
+            {name:'Lance Ravello',   title:'Specialist', d:'tech', region:'newark'},
+            {name:'Jean Ednor Paul', title:'Specialist', d:'tech', region:'newark'},
+            {name:'Ahmmed Hamdan',   title:'Specialist', d:'tech', region:'paterson'},
+          ]},
+          {name:'Jed Medina', title:'Manager', d:'tech', children:[
+            {name:'Zola Golden',     title:'Specialist', d:'tech', region:'camden'},
+            {name:'Darwin Carrillo', title:'Specialist', d:'tech', region:'camden'},
+            {name:'Emmanuel Jolade', title:'Specialist', d:'tech', region:'camden'},
+          ]},
+          {name:'Brentt Dominguez', title:'Senior Specialist', d:'tech'},
+        ]},
+      ]},
+    ]},
+
+    // CHIEF OF STAFF
+    {name:'Sophie Kramer', title:'Chief of Staff', d:'innovation', children:[
+      {name:'Vacant', title:'Director of Business Process Improvement', d:'innovation'},
+    ]},
+  ]
+};
+
+const DOTTED_LINES = [];
+
+const TC_TREE = {
+  name:'Ryan Hill', title:'CEO', d:'leadership',
+  children:[
+    {name:'Sarba Aguda',           title:'Chief Academic Officer',                   d:'academics'},
+    {name:'Shawadeim Reagans',     title:'Chief Equity & Student Experience Officer', d:'equity'},
+    {name:'Steve Small',           title:'Co-President', d:'tech', children:[
+      {name:'Danielle Torok',    title:'Chief Talent Officer',           d:'talent'},
+      {name:'Erica Grohman',     title:'Chief Financial Officer',        d:'finance'},
+      {name:'Diane Adams-White', title:'Chief College & Career Officer', d:'kipfwd'},
+    ]},
+    {name:'Gabriella DiFilippo',   title:'Co-President', d:'cog', children:[
+      {name:'Melissa Cassells',  title:'Chief Operating Officer',            d:'ops'},
+      {name:'Kyle Rosenkrans',   title:'Chief Advancement & Growth Officer', d:'dev'},
+      {name:'Charlie Schmidt',   title:'Executive Director, Miami',          d:'leadership'},
+    ]},
+    {name:'Sophie Kramer',         title:'Chief of Staff', d:'innovation'},
+    {name:'Marian Myers-Rembert',  title:'Executive Assistant to CEO', d:'leadership'},
+  ]
+};
+
+const ALL_PEOPLE = [];
+function flattenTree(node, teamId, teamLabel) {
+  if (!node) return;
+  ALL_PEOPLE.push({name:node.name, title:node.title, d:node.d, teamId, teamLabel});
+  (node.children||[]).forEach(c => flattenTree(c, teamId, teamLabel));
+}
+function findInTree(name, node) {
+  node = node || TREE;
+  if (node.name === name) return node;
+  for (const c of (node.children||[])) { const r = findInTree(name,c); if(r) return r; }
+  return null;
+}
+
+const TEAMS = [
+  {id:'academics', label:'Academics', color:'#57C0E9', lead:'Sarba Aguda', leadTitle:'Chief Academic Officer', caveat:true, useRegions:true,
+   bullets:['School Management','Teaching & Learning','Special Education','C³'], rootFn:()=>findInTree('Sarba Aguda')},
+  {id:'equity', label:'Equity & Student Experience', color:'#C3D52E', lead:'Shawadeim Reagans', leadTitle:'Chief Equity & Student Experience Officer', caveat:false, useRegions:true,
+   bullets:['Student Experience'], rootFn:()=>findInTree('Shawadeim Reagans')},
+  {id:'ops', label:'Operations & Compliance', color:'#F9A21A', lead:'Melissa Cassells', leadTitle:'Chief Operating Officer', caveat:true, useRegions:true,
+   bullets:['Regional Ops','Compliance & Legal'], rootFn:()=>findInTree('Melissa Cassells')},
+  {id:'advancement', label:'Advancement & Growth', color:'#001E62', lead:'Kyle Rosenkrans', leadTitle:'Chief Advancement & Growth Officer', caveat:false, useRegions:true,
+   bullets:['Development','Advocacy','Growth'], rootFn:()=>findInTree('Kyle Rosenkrans')},
+  {id:'marcomm', label:'Student Recruitment & MarComm', color:'#001E62', lead:'Maria-Cristina Ventresca', leadTitle:'MD of Marketing, Communications & Enrollment', caveat:false, useRegions:true,
+   bullets:['Student Recruitment','MarComm'],
+   rootFn:()=>({name:'Gabriella DiFilippo',title:'Co-President',d:'cog',children:[findInTree('Maria-Cristina Ventresca')]})},
+  {id:'realestate', label:'Real Estate & Facilities', color:'#001E62', lead:'Doug Chu', leadTitle:'MD of Real Estate & Facilities', caveat:false, useRegions:true,
+   bullets:['Real Estate','Facilities'],
+   rootFn:()=>({name:'Gabriella DiFilippo',title:'Co-President',d:'cog',children:[findInTree('Doug Chu')]})},
+  {id:'talent', label:'Talent', color:'#001E62', lead:'Danielle Torok', leadTitle:'Chief Talent Officer', caveat:false, useRegions:true,
+   bullets:['Talent Acquisition','HR','Employee Relations','Leader Development','Teacher Development','Compensation'],
+   rootFn:()=>findInTree('Danielle Torok')},
+  {id:'finance', label:'Finance', color:'#001E62', lead:'Erica Grohman', leadTitle:'Chief Financial Officer', caveat:false, useRegions:true,
+   bullets:['Financial Planning & Analysis','Accounting','Purchasing'], rootFn:()=>findInTree('Erica Grohman')},
+  {id:'kipfwd', label:'KIPP Forward', color:'#001E62', lead:'Diane Adams-White', leadTitle:'Chief College & Career Officer', caveat:false, useRegions:true,
+   bullets:['High School','College & Career'], rootFn:()=>findInTree('Diane Adams-White')},
+  {id:'datatech', label:'Data, Tech & Innovation', color:'#001E62', lead:'Steve Small', leadTitle:'Co-President', caveat:false, useRegions:true,
+   bullets:['Technology & Infrastructure','Support & Product Management','Analytics & Research','Systems Solutions'],
+   rootFn:()=>({name:'Steve Small',title:'Co-President',d:'tech',children:[findInTree('Laszlo de Simon'),findInTree('Ashley Milun')]})},
+  {id:'events', label:'Events & Administration', color:'#EE3C37', lead:'Ashley Haughton', leadTitle:'Director of Network Events & Operations', caveat:false,
+   bullets:['Network Events','Administration'],
+   rootFn:()=>findInTree('Ashley Haughton')},
+];
+
+TEAMS.forEach(t => flattenTree(t.rootFn(), t.id, t.label));
+ALL_PEOPLE.push({name:'Ryan Hill',      title:'CEO',                       d:'leadership', teamId:'leadership', teamLabel:'TEAM Council'});
+ALL_PEOPLE.push({name:'Sophie Kramer',  title:'Chief of Staff',            d:'innovation', teamId:'leadership', teamLabel:'TEAM Council'});
+ALL_PEOPLE.push({name:'Charlie Schmidt',title:'Executive Director, Miami', d:'cog',        teamId:'leadership', teamLabel:'TEAM Council'});
+
+// RENDERING
+let nodeCounter=0, _useRegions=false;
+
+function getRegion(node) {
+  if (node.region) return node.region;
+  const s = ((node.title||'')+' '+(node.name||'')).toLowerCase();
+  if (/\b(newark|spark|kura|life\b|thrive|seek|purpose|justice|rise\b|bold\b|nca\b|lab high|newark lab|newark es|newark ms|newark hs)\b/.test(s)) return 'newark';
+  if (/\b(camden|lsp\b|lsm\b|lanning|sumner|hatch|khs\b|cooper norcross|kcna)\b/.test(s)) return 'camden';
+  if (/\b(miami|florida|royalty|courage|legacy)\b/.test(s)) return 'miami';
+  if (/\b(paterson)\b/.test(s)) return 'paterson';
+  return 'ktaf';
+}
+
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderFamily(node, depth, startCollapsed) {
+  const id = 'nd'+(nodeCounter++);
+  const hasKids = node.children && node.children.length > 0;
+  const isVacant = node.name === 'Vacant';
+  const collapsedClass = (startCollapsed && depth > 0) ? ' hidden' : '';
+  const toggle = hasKids
+    ? `<div class="expand-btn" id="btn-${id}" onclick="toggle('${id}')">${(startCollapsed&&depth>0)?'+':'−'}</div>`
+    : '';
+  const dottedBadge = node.dotted
+    ? `<div class="dotted-badge">↔ dotted: ${esc(node.dotted)}</div>`
+    : node.dottedLine
+    ? `<div class="dotted-badge">↔ solid: ${esc(node.solidManager)}</div>`
+    : '';
+  const children = hasKids
+    ? `<div class="children-row${collapsedClass}" id="kids-${id}">${node.children.map(c=>`<div class="family">${renderFamily(c,depth+1,startCollapsed)}</div>`).join('')}</div>`
+    : '';
+  const colorClass = (_useRegions ? `r-${getRegion(node)}` : `d-${node.d}`) + (node.dottedLine?' dotted-link':'');
+  const safeName = (node.name||'').replace(/"/g,'&quot;');
+  return `<div class="node-card ${colorClass}${isVacant?' vacant':''}" id="${id}" data-name="${safeName}">
+      <div class="node-name">${isVacant?'(Vacant)':esc(node.name)}</div>
+      <div class="node-title">${esc(node.title)}</div>
+      ${dottedBadge}${toggle}</div>${children}`;
+}
+
+function renderRoot(node, startCollapsed, counterStart) {
+  nodeCounter = counterStart || 0;
+  return `<div class="family">${renderFamily(node, 0, startCollapsed)}</div>`;
+}
+
+// SVG LINE DRAWING
+function relPos(el, container) {
+  const eR=el.getBoundingClientRect(), cR=container.getBoundingClientRect();
+  return {left:eR.left-cR.left+container.scrollLeft, top:eR.top-cR.top+container.scrollTop,
+          right:eR.right-cR.left+container.scrollLeft, bottom:eR.bottom-cR.top+container.scrollTop,
+          width:eR.width, height:eR.height};
+}
+
+function ensureMarkers(svgEl) {
+  if (svgEl.querySelector('defs')) return;
+  const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+  defs.innerHTML = `
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="4" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0,0.5 0,8.5 7,4.5" fill="#7a8fb0"/>
+    </marker>
+    <marker id="ahd" markerWidth="9" markerHeight="9" refX="4" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <polygon points="0,0.5 0,8.5 7,4.5" fill="#aabbd0" opacity="0.85"/>
+    </marker>`;
+  svgEl.insertBefore(defs, svgEl.firstChild);
+}
+
+function addLine(svg, x1,y1,x2,y2, opts={}) {
+  const l = document.createElementNS('http://www.w3.org/2000/svg','line');
+  l.setAttribute('x1',Math.round(x1)); l.setAttribute('y1',Math.round(y1));
+  l.setAttribute('x2',Math.round(x2)); l.setAttribute('y2',Math.round(y2));
+  l.setAttribute('stroke', opts.stroke||'#7a8fb0');
+  l.setAttribute('stroke-width', opts.w||'2');
+  l.setAttribute('stroke-linecap','round');
+  if (opts.dash) l.setAttribute('stroke-dasharray', opts.dash);
+  if (opts.arrow) l.setAttribute('marker-end',`url(#${opts.aid||'ah'})`);
+  svg.appendChild(l);
+}
+
+function drawLines(wrap, svgEl) {
+  svgEl.innerHTML='';
+  ensureMarkers(svgEl);
+  if (!wrap) return;
+  const ARROW_GAP = 8;
+
+  wrap.querySelectorAll('.children-row').forEach(rowEl => {
+    if (rowEl.classList.contains('hidden')) return;
+    const parentCard = rowEl.previousElementSibling;
+    if (!parentCard || !parentCard.classList.contains('node-card')) return;
+    const families = Array.from(rowEl.children).filter(el=>el.classList.contains('family'));
+    if (!families.length) return;
+    const childCards = families.map(f=>f.querySelector(':scope > .node-card')).filter(Boolean);
+    if (!childCards.length) return;
+
+    const pPos = relPos(parentCard, wrap);
+    const px_ = pPos.left + pPos.width/2;
+    const py_ = pPos.bottom;
+
+    const cPositions = childCards.map(c => { const r=relPos(c,wrap); return {x:r.left+r.width/2, y:r.top}; });
+
+    const rows = [];
+    cPositions.forEach(cp => {
+      let row = rows.find(r=>Math.abs(r.y-cp.y)<10);
+      if (!row) { row={y:cp.y,items:[]}; rows.push(row); }
+      row.items.push(cp);
+    });
+    rows.sort((a,b)=>a.y-b.y);
+
+    if (rows.length===1) {
+      const railY = py_ + 28;
+      // trunk down to rail
+      addLine(svgEl, px_,py_, px_,railY, {w:'2'});
+      // horizontal rail (thicker)
+      if (rows[0].items.length>1)
+        addLine(svgEl, rows[0].items[0].x,railY, rows[0].items[rows[0].items.length-1].x,railY, {w:'2.5'});
+      // drops with arrowheads
+      rows[0].items.forEach(cp => addLine(svgEl, cp.x,railY, cp.x,cp.y-ARROW_GAP, {w:'2',arrow:true}));
+    } else {
+      let trunkY = py_;
+      rows.forEach(row => {
+        const railY = row.y - 28;
+        addLine(svgEl, px_,trunkY, px_,railY, {w:'2'});
+        const xs=row.items.map(c=>c.x);
+        addLine(svgEl, Math.min(px_,...xs),railY, Math.max(px_,...xs),railY, {w:'2.5'});
+        row.items.forEach(cp => addLine(svgEl, cp.x,railY, cp.x,cp.y-ARROW_GAP, {w:'2',arrow:true}));
+        trunkY=railY;
+      });
+    }
+  });
+
+  // Dotted secondary lines
+  DOTTED_LINES.forEach(dl => {
+    const fc = wrap.querySelector(`[data-name="${dl.from}"]`);
+    const tc = wrap.querySelector(`[data-name="${dl.to}"]`);
+    if (!fc||!tc) return;
+    const f=relPos(fc,wrap), t=relPos(tc,wrap);
+    const fx=f.left+f.width/2, fy=f.top;
+    const tx=t.left+t.width/2, ty=t.bottom;
+    const midY=(fy+ty)/2;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M${Math.round(fx)},${Math.round(fy)} C${Math.round(fx)},${Math.round(midY)} ${Math.round(tx)},${Math.round(midY)} ${Math.round(tx)},${Math.round(ty)}`);
+    path.setAttribute('stroke','#aabbd0'); path.setAttribute('stroke-width','1.5');
+    path.setAttribute('stroke-dasharray','6,4'); path.setAttribute('fill','none');
+    path.setAttribute('marker-end','url(#ahd)');
+    svgEl.appendChild(path);
+  });
+
+  svgEl.setAttribute('width', wrap.scrollWidth);
+  svgEl.setAttribute('height', wrap.scrollHeight);
+  svgEl.setAttribute('viewBox',`0 0 ${wrap.scrollWidth} ${wrap.scrollHeight}`);
+  svgEl.style.width=wrap.scrollWidth+'px';
+  svgEl.style.height=wrap.scrollHeight+'px';
+}
+
+function redrawLines() {
+  const lw=document.getElementById('leadership-wrap'), ls=document.getElementById('leadership-svg');
+  if (lw&&lw.offsetParent) drawLines(lw,ls);
+  const dw=document.getElementById('dept-wrap'), ds=document.getElementById('dept-svg');
+  if (dw&&dw.offsetParent) drawLines(dw,ds);
+}
+
+function toggle(id) {
+  const kids=document.getElementById('kids-'+id), btn=document.getElementById('btn-'+id);
+  if (!kids) return;
+  const isHidden=kids.classList.toggle('hidden');
+  if (btn) btn.textContent=isHidden?'+':'−';
+  setTimeout(redrawLines,20);
+}
+
+let currentDeptIdx=null;
+
+function showLanding() {
+  document.getElementById('landing-view').style.display='';
+  document.getElementById('dept-view').style.display='none';
+  currentDeptIdx=null;
+  setTimeout(redrawLines,20);
+}
+
+function showDept(teamId) {
+  const team=TEAMS.find(t=>t.id===teamId);
+  if (!team) return;
+  currentDeptIdx=teamId;
+  document.getElementById('landing-view').style.display='none';
+  document.getElementById('dept-view').style.display='block';
+  document.getElementById('dept-title-name').textContent=team.label;
+  document.getElementById('dept-title-sub').textContent=`Led by ${team.lead} · ${team.leadTitle}`;
+  document.getElementById('dept-caveat').style.display=team.caveat?'':'none';
+  document.getElementById('dept-legend').style.display=team.useRegions?'flex':'none';
+  _useRegions=!!team.useRegions;
+  const rootNode=team.rootFn();
+  const dRoot=document.getElementById('dept-root');
+  dRoot.innerHTML=renderRoot(rootNode,true,1000);
+  dRoot.querySelectorAll('.children-row').forEach(row=>{
+    const gp=row.parentElement?.parentElement;
+    if (!gp||gp.classList.contains('org-root')) {
+      row.classList.remove('hidden');
+      const btn=document.getElementById('btn-'+row.previousElementSibling?.id);
+      if(btn) btn.textContent='−';
+    }
+  });
+  setTimeout(redrawLines,30);
+  window.scrollTo(0,0);
+}
+
+function renderTeamCards() {
+  document.getElementById('team-grid').innerHTML=TEAMS.map(t=>`
+    <button class="team-card" onclick="showDept('${t.id}')">
+      <div style="background:${t.color};width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:3px"></div>
+      <div class="team-card-body">
+        <div class="team-card-name">${esc(t.label)}</div>
+        <ul style="margin:5px 0 0 12px;padding:0;font-size:11.5px;color:#666;line-height:1.7;text-align:left">
+          ${(t.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="team-card-arrow" style="align-self:center">→</div>
+    </button>`).join('');
+}
+
+function renderLeadershipChart() {
+  const root=document.getElementById('leadership-root');
+  nodeCounter=0; _useRegions=false;
+  root.innerHTML=renderRoot(TC_TREE,false);
+  const tcMap={'Sarba Aguda':'academics','Shawadeim Reagans':'equity','Danielle Torok':'talent',
+               'Erica Grohman':'finance','Diane Adams-White':'kipfwd','Melissa Cassells':'ops','Kyle Rosenkrans':'advancement'};
+  root.querySelectorAll('.node-card').forEach(card=>{
+    const nameEl=card.querySelector('.node-name');
+    if (!nameEl) return;
+    const teamId=tcMap[nameEl.textContent.trim()];
+    if (!teamId) return;
+    const team=TEAMS.find(t=>t.id===teamId);
+    if (!team) return;
+    const link=document.createElement('div');
+    link.style.cssText='margin-top:6px;font-size:11px;font-weight:700;color:#57C0E9;cursor:pointer';
+    link.textContent='See team →';
+    link.onclick=e=>{e.stopPropagation();showDept(teamId);};
+    card.appendChild(link);
+    if (!card.querySelector('.expand-btn')) { card.style.cursor='pointer'; card.onclick=()=>showDept(teamId); }
+  });
+  setTimeout(()=>drawLines(document.getElementById('leadership-wrap'),document.getElementById('leadership-svg')),30);
+}
+
+function doSearch() {
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  const overlay=document.getElementById('search-overlay');
+  const cnt=document.getElementById('srchCount');
+  document.getElementById('clrBtn').classList.toggle('on',q.length>0);
+  if (!q){overlay.classList.remove('on');overlay.innerHTML='';cnt.textContent='';return;}
+  const hits=ALL_PEOPLE.filter(p=>p.name.toLowerCase().includes(q)||p.title.toLowerCase().includes(q));
+  overlay.classList.add('on');
+  cnt.textContent=hits.length?`${hits.length} result${hits.length!==1?'s':''}`:'No results';
+  if (!hits.length){overlay.innerHTML=`<div class="no-results">No results for "<strong>${esc(q)}</strong>"</div>`;return;}
+  function hl(str){const i=str.toLowerCase().indexOf(q);if(i<0)return esc(str);return esc(str.slice(0,i))+'<mark>'+esc(str.slice(i,i+q.length))+'</mark>'+esc(str.slice(i+q.length));}
+  const seen=new Set();
+  const deduped=hits.filter(h=>{const k=h.name+'|'+h.title;if(seen.has(k))return false;seen.add(k);return true;});
+  const DC={academics:'#57C0E9',equity:'#C3D52E',cog:'#EE3C37',dev:'#57C0E9',ops:'#F9A21A',talent:'#EE3C37',finance:'#C3D52E',kipfwd:'#F9A21A',tech:'#001E62',innovation:'#57C0E9',leadership:'#001E62'};
+  overlay.innerHTML=deduped.map(h=>`<div class="srch-hit" style="border-left-color:${DC[h.d]||'#ccc'}"><div><div class="srch-hit-name">${h.name==='Vacant'?'(Vacant)':hl(h.name)}</div><div class="srch-hit-title">${hl(h.title)}</div><span class="srch-hit-dept" style="background:${DC[h.d]||'#001E62'}">${esc(h.teamLabel)}</span></div></div>`).join('');
+}
+
+function clearSearch(){
+  document.getElementById('searchInput').value='';
+  document.getElementById('clrBtn').classList.remove('on');
+  document.getElementById('srchCount').textContent='';
+  document.getElementById('search-overlay').classList.remove('on');
+  document.getElementById('search-overlay').innerHTML='';
+}
+
+renderTeamCards();
+renderLeadershipChart();
+window.addEventListener('resize',()=>setTimeout(redrawLines,50));
+
+</script>
+</body>
+</html>
